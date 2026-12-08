@@ -6,6 +6,7 @@ export type Book = {
   status: "published" | "forthcoming" | "draft";
   blurb: string;
   featured?: boolean;
+  url?: string;
 };
 
 export type FilmProject = {
@@ -40,13 +41,14 @@ export const books: Book[] = [
       "A big tiger, a little child, and a story about what happens when the world feels smaller than you expect.",
   },
   {
-    slug: "night-letters",
-    title: "Night Letters",
-    subtitle: "Stories",
-    year: "2024",
-    status: "draft",
+    slug: "australias-war-with-france",
+    title: "Australia's War With France",
+    subtitle: "The Campaign in Syria and Lebanon, 1941",
+    year: "2017",
+    status: "published",
+    url: "https://australiaswarwithfrance.com/",
     blurb:
-      "A working title for a second book. Swap this entry for your next manuscript when you are ready to list it.",
+      "The untold story of Australia's forgotten campaign against Vichy France in Syria and Lebanon — brought to life through archival research, battlefield exploration and the voices of the men who fought it.",
   },
 ];
 

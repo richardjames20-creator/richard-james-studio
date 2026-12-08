@@ -122,6 +122,16 @@ export default function HomePage() {
                     <p className="mt-4 max-w-2xl text-[0.95rem] leading-relaxed text-[var(--ink-soft)]">
                       {book.blurb}
                     </p>
+                    {book.url ? (
+                      <a
+                        href={book.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-4 inline-flex text-sm font-medium tracking-[0.06em] text-[var(--accent-link)] underline-offset-4 hover:underline"
+                      >
+                        Visit the book site
+                      </a>
+                    ) : null}
                   </div>
                   <div className="shrink-0 text-sm tracking-[0.08em] text-[var(--ink-muted)] uppercase md:text-right">
                     <p>{statusBook(book.status)}</p>
