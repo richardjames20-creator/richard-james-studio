@@ -21,10 +21,10 @@ export const site = {
   name: "Richard James",
   brand: "Richard James Creative",
   tagline: "Stories for the page and the screen.",
-  email: "hello@richardjamescreative.com",
+  email: "hello@richardjames.studio",
   portrait: "/images/richard-james-portrait.jpg",
   domains: {
-    primary: "richardjamescreative.com",
+    primary: "richardjames.studio",
     book: "theshrinkingtiger.com",
   },
 };

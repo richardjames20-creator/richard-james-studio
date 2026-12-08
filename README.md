@@ -28,14 +28,12 @@ The site is one page: hero portrait, The Shrinking Tiger feature, books list, fi
 
 ## Domains
 
-Recommended:
-
 | Domain | Use |
 | --- | --- |
-| **richardjamescreative.com** | Main site |
+| **richardjames.studio** | Main site (chosen) |
 | **theshrinkingtiger.com** | Same project; scrolls to the book section |
 
-Add both domains in Vercel. `src/proxy.ts` sends the book domain to `/?focus=tiger`.
+Both looked available when last checked (confirm at purchase). Buy via Vercel Domains or another registrar, deploy this project, then add both domains in Vercel → Settings → Domains. `src/proxy.ts` sends the book domain to `/?focus=tiger`.
 
 ## Deploy
 
