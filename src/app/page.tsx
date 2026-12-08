@@ -32,7 +32,7 @@ export default function HomePage() {
           fill
           priority
           sizes="100vw"
-          className="hero-portrait object-cover object-[center_20%]"
+          className="hero-portrait object-cover object-[center_18%]"
         />
         <div
           className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/20"
