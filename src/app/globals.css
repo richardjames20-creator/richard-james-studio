@@ -195,9 +195,10 @@
 
   .tiger-field {
     background:
-      radial-gradient(ellipse at 50% 35%, color-mix(in oklab, #6d7f6a 22%, transparent), transparent 55%),
-      radial-gradient(ellipse at 20% 80%, color-mix(in oklab, var(--moss) 16%, transparent), transparent 45%),
-      linear-gradient(180deg, #1a2421 0%, #24312c 45%, #eef0f2 100%);
+      radial-gradient(ellipse at 50% 28%, color-mix(in oklab, #6d7f6a 24%, transparent), transparent 52%),
+      radial-gradient(ellipse at 18% 78%, color-mix(in oklab, #0f1a17 55%, transparent), transparent 48%),
+      linear-gradient(180deg, #15201d 0%, #1c2a25 42%, #24352e 72%, #1a2421 100%);
+    color: #f3f6f4;
   }
 
   .work-row {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FadeIn } from "@/components/fade-in";
-import { books, getBook } from "@/data/site";
+import { books, getBook, site } from "@/data/site";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -41,7 +41,7 @@ export default async function BookPage({ params }: PageProps) {
     <article
       className={
         isTiger
-          ? "tiger-field min-h-[100svh] text-[var(--ink)]"
+          ? "tiger-field min-h-[100svh]"
           : "min-h-[100svh]"
       }
     >
@@ -120,25 +120,17 @@ export default async function BookPage({ params }: PageProps) {
         <FadeIn delay="2" className="mt-12 max-w-2xl">
           <p
             className={`text-lg leading-relaxed md:text-xl ${
-              isTiger ? "text-[#e4ebe7]" : "text-[var(--ink-soft)]"
+              isTiger ? "text-[#e8efeb]" : "text-[var(--ink-soft)]"
             }`}
           >
             {book.blurb}
           </p>
           {isTiger ? (
-            <p className="mt-8 text-sm leading-relaxed text-white/55">
-              Dedicated domain:{" "}
-              <span className="text-white/80">theshrinkingtiger.com</span>
-              . Point that domain at this project in Vercel and visitors will
-              land here automatically.
+            <p className="mt-8 text-base leading-relaxed text-[#c5d2cb]">
+              Coming soon. Updates and reading links will appear here, and at{" "}
+              <span className="text-[#f3f6f4]">{site.domains.book}</span>.
             </p>
-          ) : (
-            <p className="mt-8 text-sm leading-relaxed text-[var(--ink-muted)]">
-              Replace this copy in{" "}
-              <code className="text-[var(--ink-soft)]">src/data/site.ts</code>{" "}
-              when you are ready to publish details, cover art, or buy links.
-            </p>
-          )}
+          ) : null}
         </FadeIn>
       </div>
     </article>

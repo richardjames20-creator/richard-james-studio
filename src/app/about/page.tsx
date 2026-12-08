@@ -21,12 +21,13 @@ export default function AboutPage() {
 
       <FadeIn delay="1" className="mt-10 space-y-6 text-lg leading-relaxed text-[var(--ink-soft)]">
         <p>
-          {site.brand} is the home for Richard James&apos;s books and film
-          projects — a quiet place to find the work without the noise.
+          {site.brand} is the home for books and film projects by Richard
+          James — a quiet place to find the work without the noise.
         </p>
         <p>
-          Replace this paragraph with your own biography: a few sentences on
-          where you write from, what you make, and what you are working on next.
+          Richard writes fiction and develops screen work with the same
+          attention to atmosphere, character, and craft. More biography can
+          be added here whenever you are ready.
         </p>
         <p>
           For rights, press, or collaboration inquiries:{" "}

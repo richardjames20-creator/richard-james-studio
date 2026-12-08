@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
+import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/books", label: "Books" },
@@ -8,12 +12,18 @@ const links = [
 ];
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  const onDark = pathname === "/books/the-shrinking-tiger";
+
   return (
     <header className="site-header absolute inset-x-0 top-0 z-20">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6 md:px-10">
         <Link
           href="/"
-          className="font-display text-lg tracking-[0.02em] text-[var(--ink)] transition-opacity hover:opacity-70"
+          className={cn(
+            "font-display text-lg tracking-[0.02em] transition-opacity hover:opacity-70",
+            onDark ? "text-[#f3f6f4]" : "text-[var(--ink)]",
+          )}
         >
           {site.name}
         </Link>
@@ -22,7 +32,12 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              className="nav-link text-[0.8rem] font-medium tracking-[0.14em] text-[var(--ink-soft)] uppercase"
+              className={cn(
+                "nav-link text-[0.75rem] font-medium tracking-[0.14em] uppercase",
+                onDark
+                  ? "text-[#d7e0db] hover:text-white"
+                  : "text-[var(--ink-soft)]",
+              )}
             >
               {link.label}
             </Link>

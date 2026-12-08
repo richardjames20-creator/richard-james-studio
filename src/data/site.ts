@@ -41,33 +41,33 @@ export const books: Book[] = [
       "A quiet, unsettling story about what we lose when the world grows smaller — and what we find when we refuse to disappear with it.",
   },
   {
-    slug: "sample-collection",
-    title: "Sample Title",
-    subtitle: "Replace with your book",
+    slug: "night-letters",
+    title: "Night Letters",
+    subtitle: "Stories",
     year: "2024",
     status: "draft",
     blurb:
-      "Edit this entry in src/data/site.ts. Add a short blurb, year, and status for each of your books.",
+      "A working title for a second book. Swap this entry for your next manuscript when you are ready to list it.",
   },
 ];
 
 export const films: FilmProject[] = [
   {
-    slug: "sample-feature",
-    title: "Sample Feature",
+    slug: "harbour-light",
+    title: "Harbour Light",
     role: "Writer / Producer",
     status: "in-development",
     blurb:
-      "Replace with a film project. Keep the description to one or two sentences — the site is designed to stay spare.",
+      "A feature in early development. Update the title, role, and synopsis to match your project.",
   },
   {
-    slug: "sample-short",
-    title: "Sample Short",
+    slug: "after-rain",
+    title: "After Rain",
     role: "Director",
     year: "2023",
     status: "released",
     blurb:
-      "A placeholder for a completed short or series episode. Update title, role, year, and blurb when ready.",
+      "A short film placeholder. Replace with your completed short or series episode.",
   },
 ];
 

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/fade-in";
 import { books, films, site } from "@/data/site";
 
@@ -45,21 +44,18 @@ export default function HomePage() {
             </p>
           </FadeIn>
           <FadeIn delay="2" className="mt-10 flex flex-wrap gap-3">
-            <Button
-              render={<Link href="/books" />}
-              size="lg"
-              className="h-11 rounded-md px-5 text-[0.8rem] tracking-[0.12em] uppercase"
+            <Link
+              href="/books"
+              className="inline-flex h-11 items-center justify-center rounded-md bg-[var(--ink)] px-5 text-[0.8rem] font-medium tracking-[0.12em] text-[var(--paper)] uppercase transition-opacity hover:opacity-85"
             >
               Books
-            </Button>
-            <Button
-              render={<Link href="/film" />}
-              variant="outline"
-              size="lg"
-              className="h-11 rounded-md border-[var(--ink)]/20 bg-white/40 px-5 text-[0.8rem] tracking-[0.12em] uppercase backdrop-blur-sm"
+            </Link>
+            <Link
+              href="/film"
+              className="inline-flex h-11 items-center justify-center rounded-md border border-[var(--ink)]/20 bg-white/40 px-5 text-[0.8rem] font-medium tracking-[0.12em] text-[var(--ink)] uppercase backdrop-blur-sm transition-colors hover:bg-white/70"
             >
               Film
-            </Button>
+            </Link>
           </FadeIn>
         </div>
       </section>
@@ -92,20 +88,25 @@ export default function HomePage() {
               <ul className="mt-4 space-y-3 text-[var(--ink-soft)]">
                 <li>
                   <Link href="/books" className="hover:text-[var(--ink)]">
-                    {books.length} book{books.length === 1 ? "" : "s"}
+                    Books
                   </Link>
                 </li>
                 <li>
                   <Link href="/film" className="hover:text-[var(--ink)]">
-                    {films.length} film project{films.length === 1 ? "" : "s"}
+                    Film projects
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/about" className="hover:text-[var(--ink)]">
+                    About
                   </Link>
                 </li>
               </ul>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-[var(--ink-muted)]">
-              Book titles and film credits are edited in one place —
-              <code className="mx-1 text-[var(--ink-soft)]">src/data/site.ts</code>
-              — so the site stays easy to maintain.
+              {books.length} title{books.length === 1 ? "" : "s"} and{" "}
+              {films.length} film project{films.length === 1 ? "" : "s"}{" "}
+              currently listed.
             </p>
           </FadeIn>
         </div>
