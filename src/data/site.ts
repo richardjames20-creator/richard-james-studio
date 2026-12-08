@@ -22,7 +22,7 @@ export const site = {
   brand: "Richard James Creative",
   tagline: "Stories for the page and the screen.",
   email: "hello@richardjamescreative.com",
-  portrait: "/images/richard-james.jpg",
+  portrait: "/images/richard-james-portrait.jpg",
   domains: {
     primary: "richardjamescreative.com",
     book: "theshrinkingtiger.com",

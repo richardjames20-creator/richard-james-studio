@@ -19,7 +19,7 @@ Titles, blurbs, and project status live in:
 
 Portrait and book art live in:
 
-- `public/images/richard-james.jpg`
+- `public/images/richard-james-portrait.jpg`
 - `public/images/shrinking-tiger-art.png`
 - `public/images/shrinking-tiger-title.png`
 - `public/images/shrinking-tiger-cover.png`
