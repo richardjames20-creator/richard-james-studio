@@ -25,32 +25,31 @@ export default function HomePage() {
         <ScrollToHash />
       </Suspense>
 
-      <section className="relative min-h-[100svh] overflow-hidden">
-        <Image
-          src={site.portrait}
-          alt={site.name}
-          fill
-          priority
-          sizes="100vw"
-          className="hero-portrait object-cover object-[center_18%]"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/20"
-          aria-hidden
-        />
-        <div className="relative z-10 flex min-h-[100svh] flex-col justify-end px-6 pb-16 md:px-10 md:pb-20">
-          <div className="mx-auto w-full max-w-6xl">
+      <section className="relative overflow-hidden">
+        <div className="hero-atmosphere" aria-hidden />
+        <div className="relative z-10 mx-auto flex min-h-[72svh] w-full max-w-6xl flex-col justify-end gap-10 px-6 pb-16 pt-24 md:min-h-[78svh] md:flex-row md:items-end md:justify-between md:gap-16 md:px-10 md:pb-20 md:pt-28">
+          <div className="max-w-3xl">
             <FadeIn>
-              <h1 className="font-display max-w-4xl text-[clamp(3.2rem,9vw,6.5rem)] leading-[0.92] font-medium tracking-[-0.02em] text-white">
+              <h1 className="font-display text-[clamp(3.2rem,9vw,6.5rem)] leading-[0.92] font-medium tracking-[-0.02em] text-[var(--ink)]">
                 {site.brand}
               </h1>
             </FadeIn>
             <FadeIn delay="1">
-              <p className="mt-5 max-w-md text-base leading-relaxed text-white/80 md:text-lg">
+              <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--ink-soft)] md:text-lg">
                 {site.tagline}
               </p>
             </FadeIn>
           </div>
+          <FadeIn delay="2" className="shrink-0">
+            <Image
+              src={site.portrait}
+              alt={site.name}
+              width={160}
+              height={160}
+              priority
+              className="hero-portrait size-28 rounded-full object-cover object-[center_18%] md:size-36"
+            />
+          </FadeIn>
         </div>
       </section>
 

@@ -143,8 +143,19 @@
     animation-delay: 360ms;
   }
 
+  .hero-atmosphere {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 18% 20%, color-mix(in oklab, #9fb0c0 28%, transparent), transparent 55%),
+      radial-gradient(ellipse at 90% 70%, color-mix(in oklab, #7a8fa3 16%, transparent), transparent 50%);
+  }
+
   .hero-portrait {
-    animation: portrait-rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: portrait-rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    box-shadow: 0 12px 40px color-mix(in oklab, var(--ink) 12%, transparent);
   }
 
   .work-row {
