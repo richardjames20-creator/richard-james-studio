@@ -60,7 +60,7 @@ export const films: FilmProject[] = [
     title: "Lightbox Pictures",
     role: "Production studio",
     status: "released",
-    url: "https://lightboxpictures.tv",
+    url: "https://www.youtube.com/@LightboxPictures",
     blurb:
       "Melbourne production studio — home base for documentary and adventure film work.",
   },
@@ -99,8 +99,8 @@ export const films: FilmProject[] = [
     role: "Director",
     year: "2023",
     status: "released",
-    url: "https://topdeckfilm.com",
+    url: "https://www.youtube.com/watch?v=n1HE0mhiL10&t=16s",
     blurb:
-      "A Lightbox Pictures film. Watch details and updates on the project site.",
+      "A Lightbox Pictures film — watch on YouTube.",
   },
 ];
