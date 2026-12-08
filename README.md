@@ -1,6 +1,31 @@
-# Richard James Creative
+# Richard James
 
-A single-page author website for books and film projects. Built with Next.js, TypeScript, and Tailwind CSS. Ready to deploy on Vercel.
+A single-page author website for books and film projects. Built with Next.js, TypeScript, and Tailwind CSS.
+
+**Live (Grok Build draft):** https://richard-james-studio.apps.grok.bot  
+**Production target:** Vercel + `richardjames.studio`
+
+## Chat → Vercel workflow
+
+Once Origin is connected to a Vercel project (one-time setup below), this is the loop:
+
+1. Ask for changes in this Cursor cloud agent chat
+2. The agent commits and pushes to **`main`** on Origin (`richard-james/richard-james-studio`)
+3. Vercel auto-deploys production from `main`
+
+No Vercel login needs to be shared with the agent for day-to-day deploys.
+
+### One-time: connect Origin to Vercel
+
+1. Open [vercel.com/new](https://vercel.com/new) on a **Pro or Enterprise** team (Origin is not available on Hobby)
+2. Choose **Continue with Origin** and connect the `richard-james` Origin team
+3. Import **`richard-james/richard-james-studio`**
+4. Confirm Framework Preset is **Next.js**, root directory `.`, then **Deploy**
+5. Project → **Settings → Git**: Production Branch = **`main`**
+6. Project → **Domains**: buy/add **`richardjames.studio`** (and later `theshrinkingtiger.com` if wanted)
+
+You can also connect Vercel from the Origin repo’s **Apps** tab:  
+https://cursor.com/codebase/richard-james/richard-james-studio
 
 ## Local development
 
@@ -9,36 +34,9 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
 ## Edit your content
 
-Titles, blurbs, and project status live in:
+- Copy and listings: `src/data/site.ts`
+- Portrait / book art: `public/images/`
 
-- `src/data/site.ts`
-
-Portrait and book art live in:
-
-- `public/images/richard-james-portrait.jpg`
-- `public/images/shrinking-tiger-art.png`
-- `public/images/shrinking-tiger-title.png`
-- `public/images/shrinking-tiger-cover.png`
-
-The site is one page: hero portrait, The Shrinking Tiger feature, books list, film list, and contact.
-
-## Domains
-
-| Domain | Use |
-| --- | --- |
-| **richardjames.studio** | Main site (chosen) |
-| **theshrinkingtiger.com** | Same project; scrolls to the book section |
-
-Both looked available when last checked (confirm at purchase). Buy via Vercel Domains or another registrar, deploy this project, then add both domains in Vercel → Settings → Domains. `src/proxy.ts` sends the book domain to `/?focus=tiger`.
-
-## Deploy
-
-```bash
-npm run build
-```
-
-Or import the repo in the [Vercel dashboard](https://vercel.com/new).
+`src/proxy.ts` sends `theshrinkingtiger.com` to `/?focus=tiger` on the same deployment.
