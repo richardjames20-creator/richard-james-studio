@@ -5,27 +5,24 @@ A single-page author website for books and film projects. Built with Next.js, Ty
 **Live (Grok Build draft):** https://richard-james-studio.apps.grok.bot  
 **Production target:** Vercel + `richardjames.studio`
 
-## Chat → Vercel workflow
+## Chat → GitHub → Vercel workflow
 
-Once Origin is connected to a Vercel project (one-time setup below), this is the loop:
+Same pattern as your other sites: **GitHub repo → Import Git Repository in Vercel**.
 
 1. Ask for changes in this Cursor cloud agent chat
-2. The agent commits and pushes to **`main`** on Origin (`richard-james/richard-james-studio`)
+2. The agent commits and pushes to **`main`** on GitHub
 3. Vercel auto-deploys production from `main`
 
-No Vercel login needs to be shared with the agent for day-to-day deploys.
+### One-time setup
 
-### One-time: connect Origin to Vercel
+1. Create an empty **private** GitHub repo: `richardjames20-creator/richard-james-studio`  
+   (no README / .gitignore / license — leave it empty)
+2. Tell the agent the repo is ready so it can push `main`
+3. Open [vercel.com/new](https://vercel.com/new) → **Import Git Repository** → pick that GitHub repo
+4. Framework: **Next.js** → **Deploy**
+5. Domains → buy/add **`richardjames.studio`** (and later `theshrinkingtiger.com` if wanted)
 
-1. Open [vercel.com/new](https://vercel.com/new) on a **Pro or Enterprise** team (Origin is not available on Hobby)
-2. Choose **Continue with Origin** and connect the `richard-james` Origin team
-3. Import **`richard-james/richard-james-studio`**
-4. Confirm Framework Preset is **Next.js**, root directory `.`, then **Deploy**
-5. Project → **Settings → Git**: Production Branch = **`main`**
-6. Project → **Domains**: buy/add **`richardjames.studio`** (and later `theshrinkingtiger.com` if wanted)
-
-You can also connect Vercel from the Origin repo’s **Apps** tab:  
-https://cursor.com/codebase/richard-james/richard-james-studio
+Source of truth for deploys: **GitHub `main`**.
 
 ## Local development
 
