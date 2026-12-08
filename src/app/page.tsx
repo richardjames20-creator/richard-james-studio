@@ -76,9 +76,6 @@ export default function HomePage() {
                 {featured.pitch}
               </p>
             ) : null}
-            <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--tiger-mist)] md:text-lg">
-              {featured.blurb}
-            </p>
             <p className="mt-6 text-sm tracking-[0.12em] text-white/45 uppercase">
               {statusBook(featured.status)}
               {featured.subtitle ? ` · ${featured.subtitle}` : ""}

@@ -39,6 +39,7 @@ export const books: Book[] = [
     subtitle: "A picture book",
     status: "forthcoming",
     featured: true,
+    pitch: "A boy grows up while his tiger grows down.",
     blurb:
       "When you’re small, the world is big, and it helps to have a tiger by your side. But as Jack gets bigger, the tiger gets smaller, until there’s not much tiger left at all. A story about growing up, getting brave, and discovering that big and small are sometimes a matter of perspective.",
   },
