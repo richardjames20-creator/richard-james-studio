@@ -22,7 +22,7 @@ export type FilmProject = {
 
 export const site = {
   name: "Richard James",
-  brand: "Richard James Creative",
+  brand: "Richard James",
   tagline: "Stories for the page and the screen.",
   email: "hello@richardjames.studio",
   portrait: "/images/richard-james-portrait.jpg",
