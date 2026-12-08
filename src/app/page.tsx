@@ -27,20 +27,20 @@ export default function HomePage() {
 
       <section className="relative overflow-hidden">
         <div className="hero-atmosphere" aria-hidden />
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col justify-center gap-10 px-6 py-16 md:min-h-[70svh] md:flex-row md:items-center md:justify-between md:gap-16 md:px-10 md:py-24">
-          <div className="max-w-3xl">
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center justify-center gap-7 px-6 py-12 text-center md:min-h-[70svh] md:flex-row md:items-center md:justify-between md:gap-16 md:px-10 md:py-24 md:text-left">
+          <div className="w-full max-w-3xl">
             <FadeIn>
               <h1 className="font-display text-[clamp(3.2rem,9vw,6.5rem)] leading-[0.92] font-medium tracking-[-0.02em] text-[var(--ink)]">
                 {site.brand}
               </h1>
             </FadeIn>
             <FadeIn delay="1">
-              <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--ink-soft)] md:text-lg">
+              <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[var(--ink-soft)] md:mx-0 md:mt-5 md:text-lg">
                 {site.tagline}
               </p>
             </FadeIn>
           </div>
-          <FadeIn delay="2" className="shrink-0">
+          <FadeIn delay="2" className="flex w-full shrink-0 justify-center md:w-auto md:justify-end">
             <Image
               src={site.portrait}
               alt={site.name}
@@ -57,12 +57,12 @@ export default function HomePage() {
         id="the-shrinking-tiger"
         className="scroll-mt-0 bg-[var(--tiger-night)] text-white"
       >
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:gap-16 md:px-10 md:py-28">
-          <FadeIn className="order-2 md:order-1">
-            <p className="text-[0.75rem] font-medium tracking-[0.2em] text-[var(--tiger-orange)] uppercase">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-5 px-6 py-12 md:grid-cols-2 md:gap-16 md:px-10 md:py-28">
+          <FadeIn className="order-2 mx-auto w-full max-w-md text-center md:order-1 md:mx-0 md:text-left">
+            <p className="text-[0.7rem] font-medium tracking-[0.2em] text-[var(--tiger-orange)] uppercase md:text-[0.75rem]">
               Featured book
             </p>
-            <div className="mt-6 max-w-md">
+            <div className="mx-auto mt-3 max-w-[15rem] md:mx-0 md:mt-6 md:max-w-md">
               <Image
                 src="/images/shrinking-tiger-title.png"
                 alt="The Shrinking Tiger"
@@ -72,11 +72,11 @@ export default function HomePage() {
               />
             </div>
             {featured.pitch ? (
-              <p className="font-display mt-8 max-w-md text-2xl leading-snug text-white md:text-3xl">
+              <p className="font-display mx-auto mt-4 max-w-sm text-xl leading-snug text-white md:mx-0 md:mt-8 md:max-w-md md:text-3xl">
                 {featured.pitch}
               </p>
             ) : null}
-            <p className="mt-6 text-sm tracking-[0.12em] text-white/45 uppercase">
+            <p className="mt-3 text-xs tracking-[0.12em] text-white/45 uppercase md:mt-6 md:text-sm">
               {statusBook(featured.status)}
               {featured.subtitle ? ` · ${featured.subtitle}` : ""}
             </p>
@@ -87,7 +87,7 @@ export default function HomePage() {
               alt="Illustration from The Shrinking Tiger"
               width={1200}
               height={1480}
-              className="mx-auto h-auto w-full max-w-md"
+              className="mx-auto -mb-10 h-auto w-full max-w-[16.5rem] sm:max-w-sm md:mb-0 md:max-w-md"
               priority
             />
           </FadeIn>
