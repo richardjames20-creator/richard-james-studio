@@ -16,6 +16,7 @@ export type FilmProject = {
   year?: string;
   status: "released" | "in-development" | "in-production";
   blurb: string;
+  url?: string;
 };
 
 export const site = {
@@ -54,20 +55,51 @@ export const books: Book[] = [
 
 export const films: FilmProject[] = [
   {
-    slug: "harbour-light",
-    title: "Harbour Light",
-    role: "Writer / Producer",
-    status: "in-development",
+    slug: "hard-money",
+    title: "Hard Money",
+    role: "Director / Writer / Producer",
+    year: "2020",
+    status: "released",
+    url: "https://hardmoneyfilm.com",
     blurb:
-      "A feature in early development. Update the title, role, and synopsis to match your project.",
+      "A short documentary on sound versus unsound money — what changed when the dollar left gold in 1971, and why hard money still matters.",
   },
   {
-    slug: "after-rain",
-    title: "After Rain",
+    slug: "anatomy-of-the-state",
+    title: "Anatomy of the State",
+    role: "Director",
+    year: "2020",
+    status: "released",
+    url: "https://anatomystatefilm.com",
+    blurb:
+      "A bite-sized documentary based on Murray Rothbard’s essay of the same name — how the state funds itself through coercion, debt, and monopoly money.",
+  },
+  {
+    slug: "petrodollars",
+    title: "Petrodollars",
+    role: "Director",
+    status: "released",
+    url: "https://petrodollarsfilm.com",
+    blurb:
+      "A documentary based on Alex Gladstein’s article ‘The Hidden Costs of the Petrodollar System’ — oil, dollar power, and the price of the status quo.",
+  },
+  {
+    slug: "top-deck",
+    title: "Top Deck",
     role: "Director",
     year: "2023",
     status: "released",
+    url: "https://topdeckfilm.com",
     blurb:
-      "A short film placeholder. Replace with your completed short or series episode.",
+      "A Lightbox Pictures film. Watch details and updates on the project site.",
+  },
+  {
+    slug: "lightbox-pictures",
+    title: "Lightbox Pictures",
+    role: "Production studio",
+    status: "released",
+    url: "https://lightboxpictures.tv",
+    blurb:
+      "Richard’s Melbourne production studio — home base for documentary and adventure film work.",
   },
 ];
