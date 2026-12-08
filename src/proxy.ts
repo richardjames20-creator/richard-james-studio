@@ -14,7 +14,6 @@ export function proxy(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  // Keep assets and Next internals on the dedicated domain.
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/favicon") ||
@@ -23,14 +22,11 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Root of the book domain shows the dedicated book page.
-  if (pathname === "/" || pathname === "") {
-    const url = request.nextUrl.clone();
-    url.pathname = "/books/the-shrinking-tiger";
-    return NextResponse.rewrite(url);
-  }
-
-  return NextResponse.next();
+  // Single-page site: book domain lands on home and scrolls to the tiger section.
+  const url = request.nextUrl.clone();
+  url.pathname = "/";
+  url.searchParams.set("focus", "tiger");
+  return NextResponse.rewrite(url);
 }
 
 export const config = {

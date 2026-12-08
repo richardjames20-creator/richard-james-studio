@@ -5,6 +5,7 @@ type FadeInProps = {
   className?: string;
   delay?: "0" | "1" | "2" | "3";
   as?: "div" | "section" | "header" | "article";
+  id?: string;
 };
 
 export function FadeIn({
@@ -12,9 +13,10 @@ export function FadeIn({
   className,
   delay = "0",
   as: Tag = "div",
+  id,
 }: FadeInProps) {
   return (
-    <Tag className={cn("fade-in", `fade-in-delay-${delay}`, className)}>
+    <Tag id={id} className={cn("fade-in", `fade-in-delay-${delay}`, className)}>
       {children}
     </Tag>
   );

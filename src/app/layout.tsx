@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -18,10 +16,7 @@ const sans = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: `${site.name} — Author & Filmmaker`,
-    template: `%s · ${site.name}`,
-  },
+  title: `${site.name} — Author & Filmmaker`,
   description:
     "The official site of Richard James — novels, stories, and film projects. Home of The Shrinking Tiger.",
   metadataBase: new URL(`https://${site.domains.primary}`),
@@ -33,11 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${display.variable} ${sans.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col font-sans text-[var(--ink)]">
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
-      </body>
+      <body className="min-h-full font-sans text-[var(--ink)]">{children}</body>
     </html>
   );
 }

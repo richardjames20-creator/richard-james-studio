@@ -1,116 +1,196 @@
-import Link from "next/link";
+import Image from "next/image";
+import { Suspense } from "react";
 import { FadeIn } from "@/components/fade-in";
+import { ScrollToHash } from "@/components/scroll-to-hash";
 import { books, films, site } from "@/data/site";
+
+function statusBook(status: (typeof books)[number]["status"]) {
+  if (status === "forthcoming") return "Forthcoming";
+  if (status === "published") return "Published";
+  return "In progress";
+}
+
+function statusFilm(status: (typeof films)[number]["status"]) {
+  if (status === "released") return "Released";
+  if (status === "in-production") return "In production";
+  return "In development";
+}
 
 export default function HomePage() {
   const featured = books.find((book) => book.featured) ?? books[0];
 
   return (
-    <>
-      <section className="relative flex min-h-[100svh] items-end overflow-hidden pb-16 pt-28 md:items-end md:pb-24">
-        <div className="hero-atmosphere" aria-hidden />
+    <div className="min-h-full">
+      <Suspense fallback={null}>
+        <ScrollToHash />
+      </Suspense>
+
+      <section className="relative min-h-[100svh] overflow-hidden">
+        <Image
+          src={site.portrait}
+          alt={site.name}
+          fill
+          priority
+          sizes="100vw"
+          className="hero-portrait object-cover object-[center_20%]"
+        />
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[52%] md:h-[58%]"
+          className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/20"
           aria-hidden
-        >
-          <svg
-            viewBox="0 0 1440 520"
-            preserveAspectRatio="xMidYMax slice"
-            className="h-full w-full"
-          >
-            <path
-              d="M0 320 C180 260, 280 250, 420 290 C560 330, 640 220, 780 250 C930 285, 1040 210, 1180 240 C1280 260, 1360 300, 1440 280 L1440 520 L0 520 Z"
-              fill="color-mix(in oklab, var(--moss) 18%, transparent)"
-            />
-            <path
-              d="M0 380 C220 340, 340 360, 500 390 C680 425, 760 330, 920 355 C1080 380, 1200 340, 1440 360 L1440 520 L0 520 Z"
-              fill="color-mix(in oklab, var(--ink) 10%, transparent)"
-            />
-            <path
-              d="M0 430 C160 410, 300 440, 460 450 C700 465, 820 410, 980 430 C1140 450, 1280 430, 1440 445 L1440 520 L0 520 Z"
-              fill="color-mix(in oklab, var(--ink) 16%, transparent)"
-            />
-          </svg>
-        </div>
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-6 md:px-10">
-          <FadeIn>
-            <h1 className="font-display max-w-4xl text-[clamp(3.6rem,11vw,7rem)] leading-[0.9] font-medium tracking-[-0.02em] text-[var(--ink)]">
-              {site.brand}
-            </h1>
-          </FadeIn>
-          <FadeIn delay="1">
-            <p className="mt-6 max-w-md text-base leading-relaxed text-[var(--ink-soft)] md:text-lg">
-              {site.tagline}
-            </p>
-          </FadeIn>
-          <FadeIn delay="2" className="mt-10 flex flex-wrap gap-3">
-            <Link
-              href="/books"
-              className="inline-flex h-11 items-center justify-center rounded-md bg-[var(--ink)] px-5 text-[0.8rem] font-medium tracking-[0.12em] text-[var(--paper)] uppercase transition-opacity hover:opacity-85"
-            >
-              Books
-            </Link>
-            <Link
-              href="/film"
-              className="inline-flex h-11 items-center justify-center rounded-md border border-[var(--ink)]/20 bg-white/40 px-5 text-[0.8rem] font-medium tracking-[0.12em] text-[var(--ink)] uppercase backdrop-blur-sm transition-colors hover:bg-white/70"
-            >
-              Film
-            </Link>
-          </FadeIn>
+        />
+        <div className="relative z-10 flex min-h-[100svh] flex-col justify-end px-6 pb-16 md:px-10 md:pb-20">
+          <div className="mx-auto w-full max-w-6xl">
+            <FadeIn>
+              <h1 className="font-display max-w-4xl text-[clamp(3.2rem,9vw,6.5rem)] leading-[0.92] font-medium tracking-[-0.02em] text-white">
+                {site.brand}
+              </h1>
+            </FadeIn>
+            <FadeIn delay="1">
+              <p className="mt-5 max-w-md text-base leading-relaxed text-white/80 md:text-lg">
+                {site.tagline}
+              </p>
+            </FadeIn>
+          </div>
         </div>
       </section>
 
-      <section className="border-t border-[var(--line)] bg-[color-mix(in_oklab,white_55%,transparent)]">
-        <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-20 md:grid-cols-[1.1fr_0.9fr] md:gap-16 md:px-10 md:py-24">
-          <FadeIn>
-            <p className="text-[0.75rem] font-medium tracking-[0.18em] text-[var(--ink-muted)] uppercase">
-              Featured
+      <section
+        id="the-shrinking-tiger"
+        className="scroll-mt-0 bg-[var(--tiger-night)] text-white"
+      >
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:gap-16 md:px-10 md:py-28">
+          <FadeIn className="order-2 md:order-1">
+            <p className="text-[0.75rem] font-medium tracking-[0.2em] text-[var(--tiger-orange)] uppercase">
+              Featured book
             </p>
-            <h2 className="font-display mt-4 text-4xl leading-tight md:text-5xl">
-              {featured.title}
-            </h2>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ink-soft)]">
+            <div className="mt-6 max-w-md">
+              <Image
+                src="/images/shrinking-tiger-title.png"
+                alt="The Shrinking Tiger"
+                width={1240}
+                height={794}
+                className="h-auto w-full"
+              />
+            </div>
+            <p className="mt-8 max-w-md text-base leading-relaxed text-[var(--tiger-mist)] md:text-lg">
               {featured.blurb}
             </p>
-            <Link
-              href={featured.dedicatedPath ?? `/books/${featured.slug}`}
-              className="mt-8 inline-flex text-sm font-medium tracking-[0.08em] text-[var(--moss)] uppercase underline-offset-4 hover:underline"
-            >
-              Visit the book page
-            </Link>
-          </FadeIn>
-
-          <FadeIn delay="1" className="flex flex-col justify-end gap-8">
-            <div>
-              <p className="text-[0.75rem] font-medium tracking-[0.18em] text-[var(--ink-muted)] uppercase">
-                On this site
-              </p>
-              <ul className="mt-4 space-y-3 text-[var(--ink-soft)]">
-                <li>
-                  <Link href="/books" className="hover:text-[var(--ink)]">
-                    Books
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/film" className="hover:text-[var(--ink)]">
-                    Film projects
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/about" className="hover:text-[var(--ink)]">
-                    About
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-[var(--ink-muted)]">
-              {books.length} title{books.length === 1 ? "" : "s"} and{" "}
-              {films.length} film project{films.length === 1 ? "" : "s"}{" "}
-              currently listed.
+            <p className="mt-6 text-sm tracking-[0.12em] text-white/45 uppercase">
+              {statusBook(featured.status)}
+              {featured.subtitle ? ` · ${featured.subtitle}` : ""}
             </p>
+          </FadeIn>
+          <FadeIn delay="1" className="order-1 md:order-2">
+            <Image
+              src="/images/shrinking-tiger-art.png"
+              alt="Illustration from The Shrinking Tiger"
+              width={1200}
+              height={1480}
+              className="mx-auto h-auto w-full max-w-md"
+              priority
+            />
           </FadeIn>
         </div>
       </section>
-    </>
+
+      <section className="border-t border-[var(--line)]">
+        <div className="mx-auto w-full max-w-6xl px-6 py-20 md:px-10 md:py-24">
+          <FadeIn>
+            <p className="text-[0.75rem] font-medium tracking-[0.18em] text-[var(--ink-muted)] uppercase">
+              Books
+            </p>
+            <h2 className="font-display mt-4 text-4xl md:text-5xl">
+              Work for the page
+            </h2>
+          </FadeIn>
+
+          <ul className="mt-12 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+            {books.map((book, index) => (
+              <li key={book.slug}>
+                <FadeIn
+                  delay={String(Math.min(index, 3)) as "0" | "1" | "2" | "3"}
+                  className="work-row flex flex-col gap-3 py-8 md:flex-row md:items-baseline md:justify-between md:gap-10"
+                >
+                  <div>
+                    <h3 className="font-display text-3xl md:text-4xl">
+                      {book.title}
+                    </h3>
+                    {book.subtitle ? (
+                      <p className="mt-2 text-sm text-[var(--ink-muted)]">
+                        {book.subtitle}
+                      </p>
+                    ) : null}
+                    <p className="mt-4 max-w-2xl text-[0.95rem] leading-relaxed text-[var(--ink-soft)]">
+                      {book.blurb}
+                    </p>
+                  </div>
+                  <div className="shrink-0 text-sm tracking-[0.08em] text-[var(--ink-muted)] uppercase md:text-right">
+                    <p>{statusBook(book.status)}</p>
+                    {book.year ? <p className="mt-1">{book.year}</p> : null}
+                  </div>
+                </FadeIn>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="border-t border-[var(--line)] bg-[color-mix(in_oklab,white_40%,transparent)]">
+        <div className="mx-auto w-full max-w-6xl px-6 py-20 md:px-10 md:py-24">
+          <FadeIn>
+            <p className="text-[0.75rem] font-medium tracking-[0.18em] text-[var(--ink-muted)] uppercase">
+              Film
+            </p>
+            <h2 className="font-display mt-4 text-4xl md:text-5xl">
+              Work for the screen
+            </h2>
+          </FadeIn>
+
+          <ul className="mt-12 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+            {films.map((film, index) => (
+              <li key={film.slug}>
+                <FadeIn
+                  delay={String(Math.min(index, 3)) as "0" | "1" | "2" | "3"}
+                  className="work-row flex flex-col gap-3 py-8 md:flex-row md:items-baseline md:justify-between md:gap-10"
+                >
+                  <div>
+                    <h3 className="font-display text-3xl md:text-4xl">
+                      {film.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-[var(--ink-muted)]">
+                      {film.role}
+                    </p>
+                    <p className="mt-4 max-w-2xl text-[0.95rem] leading-relaxed text-[var(--ink-soft)]">
+                      {film.blurb}
+                    </p>
+                  </div>
+                  <div className="shrink-0 text-sm tracking-[0.08em] text-[var(--ink-muted)] uppercase md:text-right">
+                    <p>{statusFilm(film.status)}</p>
+                    {film.year ? <p className="mt-1">{film.year}</p> : null}
+                  </div>
+                </FadeIn>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <footer className="border-t border-[var(--line)]">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-6 py-12 md:flex-row md:items-end md:justify-between md:px-10">
+          <div>
+            <p className="font-display text-xl">{site.name}</p>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-[var(--ink-muted)]">
+              For rights, press, or collaboration inquiries.
+            </p>
+          </div>
+          <a
+            href={`mailto:${site.email}`}
+            className="text-sm tracking-[0.06em] text-[var(--accent-link)] underline-offset-4 hover:underline"
+          >
+            {site.email}
+          </a>
+        </div>
+      </footer>
+    </div>
   );
 }

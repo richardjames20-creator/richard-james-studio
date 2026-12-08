@@ -50,41 +50,40 @@
 }
 
 :root {
-  /* Quiet atelier — cool paper, deep ink, moss accent */
-  --paper: #eef0f2;
-  --paper-deep: #e2e6ea;
+  --paper: #eef0f3;
   --ink: #16191f;
-  --ink-soft: #3d4450;
+  --ink-soft: #3f4652;
   --ink-muted: #6b7380;
   --line: #cfd5dc;
-  --moss: #1f4a42;
-  --moss-soft: #2d6358;
-  --mist: #d7e0e4;
+  --accent-link: #2a4d6e;
+  --tiger-orange: #f07a3a;
+  --tiger-mist: #c8d1e5;
+  --tiger-night: #070912;
 
   --background: var(--paper);
   --foreground: var(--ink);
-  --card: #f7f8f9;
+  --card: #f6f7f9;
   --card-foreground: var(--ink);
-  --popover: #f7f8f9;
+  --popover: #f6f7f9;
   --popover-foreground: var(--ink);
   --primary: var(--ink);
-  --primary-foreground: #f4f6f7;
-  --secondary: var(--paper-deep);
+  --primary-foreground: #f6f7f9;
+  --secondary: #e2e6eb;
   --secondary-foreground: var(--ink);
-  --muted: var(--paper-deep);
+  --muted: #e2e6eb;
   --muted-foreground: var(--ink-muted);
-  --accent: color-mix(in oklab, var(--moss) 12%, white);
-  --accent-foreground: var(--moss);
+  --accent: #e8edf2;
+  --accent-foreground: var(--ink);
   --destructive: oklch(0.577 0.245 27.325);
   --border: var(--line);
   --input: var(--line);
-  --ring: var(--moss);
+  --ring: var(--accent-link);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.4rem;
+  --radius: 0.35rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -107,15 +106,14 @@
   body {
     @apply bg-background text-foreground antialiased;
     background-image:
-      radial-gradient(1200px 700px at 12% -10%, color-mix(in oklab, var(--mist) 70%, transparent), transparent 60%),
-      radial-gradient(900px 600px at 100% 0%, color-mix(in oklab, var(--moss) 8%, transparent), transparent 55%),
-      linear-gradient(180deg, var(--paper), var(--paper-deep));
+      radial-gradient(900px 500px at 80% -10%, color-mix(in oklab, #c5d0db 40%, transparent), transparent 60%),
+      linear-gradient(180deg, #f2f4f6, #e8ecf0);
     background-attachment: fixed;
     min-height: 100%;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--moss) 22%, white);
+    background: color-mix(in oklab, var(--accent-link) 22%, white);
     color: var(--ink);
   }
 }
@@ -145,68 +143,16 @@
     animation-delay: 360ms;
   }
 
-  .nav-link {
-    position: relative;
-  }
-
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -0.35rem;
-    width: 100%;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .nav-link:hover::after,
-  .nav-link:focus-visible::after {
-    transform: scaleX(1);
-  }
-
-  .hero-atmosphere {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  .hero-atmosphere::before {
-    content: "";
-    position: absolute;
-    inset: -20% -10% auto;
-    height: 70%;
-    background:
-      radial-gradient(ellipse at 30% 40%, color-mix(in oklab, var(--moss) 18%, transparent), transparent 55%),
-      radial-gradient(ellipse at 75% 30%, color-mix(in oklab, #7a8b96 25%, transparent), transparent 50%);
-    animation: drift 18s ease-in-out infinite alternate;
-  }
-
-  .hero-atmosphere::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 45%;
-    background: linear-gradient(to top, var(--paper), transparent);
-  }
-
-  .tiger-field {
-    background:
-      radial-gradient(ellipse at 50% 28%, color-mix(in oklab, #6d7f6a 24%, transparent), transparent 52%),
-      radial-gradient(ellipse at 18% 78%, color-mix(in oklab, #0f1a17 55%, transparent), transparent 48%),
-      linear-gradient(180deg, #15201d 0%, #1c2a25 42%, #24352e 72%, #1a2421 100%);
-    color: #f3f6f4;
+  .hero-portrait {
+    animation: portrait-rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .work-row {
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .work-row:hover {
-    transform: translateX(0.35rem);
+    transform: translateX(0.25rem);
   }
 }
 
@@ -221,18 +167,20 @@
   }
 }
 
-@keyframes drift {
+@keyframes portrait-rise {
   from {
-    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0;
+    transform: scale(1.04);
   }
   to {
-    transform: translate3d(2%, 3%, 0) scale(1.05);
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .fade-in,
-  .hero-atmosphere::before {
+  .hero-portrait {
     animation: none !important;
   }
 

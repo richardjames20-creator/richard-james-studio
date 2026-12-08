@@ -6,7 +6,6 @@ export type Book = {
   status: "published" | "forthcoming" | "draft";
   blurb: string;
   featured?: boolean;
-  dedicatedPath?: string;
 };
 
 export type FilmProject = {
@@ -23,6 +22,7 @@ export const site = {
   brand: "Richard James Creative",
   tagline: "Stories for the page and the screen.",
   email: "hello@richardjamescreative.com",
+  portrait: "/images/richard-james.jpg",
   domains: {
     primary: "richardjamescreative.com",
     book: "theshrinkingtiger.com",
@@ -33,12 +33,11 @@ export const books: Book[] = [
   {
     slug: "the-shrinking-tiger",
     title: "The Shrinking Tiger",
-    subtitle: "A novel",
+    subtitle: "A picture book",
     status: "forthcoming",
     featured: true,
-    dedicatedPath: "/books/the-shrinking-tiger",
     blurb:
-      "A quiet, unsettling story about what we lose when the world grows smaller — and what we find when we refuse to disappear with it.",
+      "A big tiger, a little child, and a story about what happens when the world feels smaller than you expect.",
   },
   {
     slug: "night-letters",
@@ -70,11 +69,3 @@ export const films: FilmProject[] = [
       "A short film placeholder. Replace with your completed short or series episode.",
   },
 ];
-
-export function getBook(slug: string) {
-  return books.find((book) => book.slug === slug);
-}
-
-export function getFilm(slug: string) {
-  return films.find((film) => film.slug === slug);
-}
