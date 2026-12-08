@@ -27,7 +27,7 @@ export default function HomePage() {
 
       <section className="relative overflow-hidden">
         <div className="hero-atmosphere" aria-hidden />
-        <div className="relative z-10 mx-auto flex min-h-[72svh] w-full max-w-6xl flex-col justify-end gap-10 px-6 pb-16 pt-24 md:min-h-[78svh] md:flex-row md:items-end md:justify-between md:gap-16 md:px-10 md:pb-20 md:pt-28">
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col justify-center gap-10 px-6 py-16 md:min-h-[70svh] md:flex-row md:items-center md:justify-between md:gap-16 md:px-10 md:py-24">
           <div className="max-w-3xl">
             <FadeIn>
               <h1 className="font-display text-[clamp(3.2rem,9vw,6.5rem)] leading-[0.92] font-medium tracking-[-0.02em] text-[var(--ink)]">
