@@ -55,6 +55,15 @@ export const books: Book[] = [
 
 export const films: FilmProject[] = [
   {
+    slug: "lightbox-pictures",
+    title: "Lightbox Pictures",
+    role: "Production studio",
+    status: "released",
+    url: "https://lightboxpictures.tv",
+    blurb:
+      "Melbourne production studio — home base for documentary and adventure film work.",
+  },
+  {
     slug: "hard-money",
     title: "Hard Money",
     role: "Director / Writer / Producer",
@@ -92,14 +101,5 @@ export const films: FilmProject[] = [
     url: "https://topdeckfilm.com",
     blurb:
       "A Lightbox Pictures film. Watch details and updates on the project site.",
-  },
-  {
-    slug: "lightbox-pictures",
-    title: "Lightbox Pictures",
-    role: "Production studio",
-    status: "released",
-    url: "https://lightboxpictures.tv",
-    blurb:
-      "Richard’s Melbourne production studio — home base for documentary and adventure film work.",
   },
 ];

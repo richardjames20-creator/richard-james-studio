@@ -95,12 +95,7 @@ export default function HomePage() {
       <section className="border-t border-[var(--line)]">
         <div className="mx-auto w-full max-w-6xl px-6 py-20 md:px-10 md:py-24">
           <FadeIn>
-            <p className="text-[0.75rem] font-medium tracking-[0.18em] text-[var(--ink-muted)] uppercase">
-              Books
-            </p>
-            <h2 className="font-display mt-4 text-4xl md:text-5xl">
-              Work for the page
-            </h2>
+            <h2 className="font-display text-4xl md:text-5xl">Books</h2>
           </FadeIn>
 
           <ul className="mt-12 divide-y divide-[var(--line)] border-y border-[var(--line)]">
@@ -147,12 +142,7 @@ export default function HomePage() {
       <section className="border-t border-[var(--line)] bg-[color-mix(in_oklab,white_40%,transparent)]">
         <div className="mx-auto w-full max-w-6xl px-6 py-20 md:px-10 md:py-24">
           <FadeIn>
-            <p className="text-[0.75rem] font-medium tracking-[0.18em] text-[var(--ink-muted)] uppercase">
-              Film
-            </p>
-            <h2 className="font-display mt-4 text-4xl md:text-5xl">
-              Work for the screen
-            </h2>
+            <h2 className="font-display text-4xl md:text-5xl">Films</h2>
           </FadeIn>
 
           <ul className="mt-12 divide-y divide-[var(--line)] border-y border-[var(--line)]">
