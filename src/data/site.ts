@@ -4,6 +4,7 @@ export type Book = {
   subtitle?: string;
   year?: string;
   status: "published" | "forthcoming" | "draft";
+  pitch?: string;
   blurb: string;
   featured?: boolean;
   url?: string;
@@ -38,8 +39,9 @@ export const books: Book[] = [
     subtitle: "A picture book",
     status: "forthcoming",
     featured: true,
+    pitch: "A boy grows up while his tiger grows down.",
     blurb:
-      "A big tiger, a little child, and a story about what happens when the world feels smaller than you expect.",
+      "When you’re small, the world is big, and it helps to have a tiger by your side. But as Jack gets bigger, the tiger gets smaller, until there’s not much tiger left at all. A story about growing up, getting brave, and discovering that big and small are sometimes a matter of perspective.",
   },
   {
     slug: "australias-war-with-france",

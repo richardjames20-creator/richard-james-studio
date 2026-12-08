@@ -71,7 +71,12 @@ export default function HomePage() {
                 className="h-auto w-full"
               />
             </div>
-            <p className="mt-8 max-w-md text-base leading-relaxed text-[var(--tiger-mist)] md:text-lg">
+            {featured.pitch ? (
+              <p className="font-display mt-8 max-w-md text-2xl leading-snug text-white md:text-3xl">
+                {featured.pitch}
+              </p>
+            ) : null}
+            <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--tiger-mist)] md:text-lg">
               {featured.blurb}
             </p>
             <p className="mt-6 text-sm tracking-[0.12em] text-white/45 uppercase">
@@ -112,6 +117,11 @@ export default function HomePage() {
                     {book.subtitle ? (
                       <p className="mt-2 text-sm text-[var(--ink-muted)]">
                         {book.subtitle}
+                      </p>
+                    ) : null}
+                    {book.pitch ? (
+                      <p className="mt-3 max-w-2xl text-base font-medium text-[var(--ink)]">
+                        {book.pitch}
                       </p>
                     ) : null}
                     <p className="mt-4 max-w-2xl text-[0.95rem] leading-relaxed text-[var(--ink-soft)]">
