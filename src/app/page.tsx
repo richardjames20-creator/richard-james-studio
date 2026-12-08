@@ -166,9 +166,6 @@ export default function HomePage() {
                     <h3 className="font-display text-3xl md:text-4xl">
                       {film.title}
                     </h3>
-                    <p className="mt-2 text-sm text-[var(--ink-muted)]">
-                      {film.role}
-                    </p>
                     <p className="mt-4 max-w-2xl text-[0.95rem] leading-relaxed text-[var(--ink-soft)]">
                       {film.blurb}
                     </p>
