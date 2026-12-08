@@ -182,7 +182,6 @@ export default function HomePage() {
                   </div>
                   <div className="shrink-0 text-sm tracking-[0.08em] text-[var(--ink-muted)] uppercase md:text-right">
                     <p>{statusFilm(film.status)}</p>
-                    {film.year ? <p className="mt-1">{film.year}</p> : null}
                   </div>
                 </FadeIn>
               </li>

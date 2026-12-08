@@ -68,7 +68,6 @@ export const films: FilmProject[] = [
     slug: "hard-money",
     title: "Hard Money",
     role: "Director / Writer / Producer",
-    year: "2020",
     status: "released",
     url: "https://hardmoneyfilm.com",
     blurb:
@@ -78,7 +77,6 @@ export const films: FilmProject[] = [
     slug: "anatomy-of-the-state",
     title: "Anatomy of the State",
     role: "Director",
-    year: "2020",
     status: "released",
     url: "https://anatomystatefilm.com",
     blurb:
@@ -95,9 +93,8 @@ export const films: FilmProject[] = [
   },
   {
     slug: "top-deck",
-    title: "Top Deck",
+    title: "Top Deck: the misfits who built a travel empire",
     role: "Director",
-    year: "2023",
     status: "released",
     url: "https://www.youtube.com/watch?v=n1HE0mhiL10&t=16s",
     blurb:
